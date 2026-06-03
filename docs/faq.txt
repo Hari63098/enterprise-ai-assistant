@@ -1,0 +1,17 @@
+
+Enterprise AI Assistant - FAQ
+
+Q: How can I track my order?
+A: Provide your order ID to receive shipment status and expected delivery date.
+
+Q: How long do refunds take?
+A: Refunds are usually processed within 5-7 business days.
+
+Q: Can I cancel my order?
+A: Orders can be cancelled before shipment processing begins.
+
+Q: What if my product is damaged?
+A: Customers can request a refund or replacement for damaged products.
+
+Q: How can I contact support?
+A: Escalation requests are routed to the enterprise support team.
