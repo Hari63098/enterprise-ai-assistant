@@ -1,5 +1,4 @@
 # Enterprise AI Assistant
-  n8
 ## Features
 - FastAPI Backend
 - LangChain Orchestration
