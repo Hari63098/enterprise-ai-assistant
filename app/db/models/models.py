@@ -123,3 +123,31 @@ class ConversationHistory(Base):
     message = Column(String)
     created_at = Column(TIMESTAMP)
     role = Column(String)
+
+
+
+
+class ModelEvaluation(Base):
+
+    __tablename__ = "model_evaluation"
+    __table_args__ = {"schema": "enterprise_application"}
+    evaluation_id = Column(
+        Integer,
+        primary_key=True
+    )
+
+    conversation_id = Column(
+       String
+    )
+
+    faithfulness = Column(
+        Float
+    )
+
+    answer_relevancy = Column(
+        Float
+    )
+
+    created_at = Column(
+        TIMESTAMP
+    )
