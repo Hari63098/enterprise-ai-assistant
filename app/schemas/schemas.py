@@ -9,6 +9,26 @@ class ChatRequest(BaseModel):
     request_id:str
     message : str
 
+class LoginRequest(BaseModel):
+    email:str
+    password:str
+
+class Token(BaseModel):
+    access_token:str
+    token_type:str
+
+class LoginResponse(BaseModel):
+    token:str
+    token_type:str
+
+class RegisterRequest(BaseModel):
+    email:str
+    first_name:str
+    last_name:str
+    number:str
+    username:str
+    password:str
+
 
 class IntentResponse(BaseModel):
     intent: Literal[

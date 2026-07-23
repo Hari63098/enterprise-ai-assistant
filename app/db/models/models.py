@@ -20,6 +20,7 @@ class User(Base):
     email = Column(String)
     phone_number = Column(String)
     created_on = Column(TIMESTAMP, default=datetime.datetime.utcnow)
+    password  = Column(String)
 
 
 # =========================================================

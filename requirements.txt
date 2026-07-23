@@ -15,8 +15,9 @@ redis
 
 langsmith
 langchain_huggingface
-sentence-transformers
+sentence_transformers
 chromadb
 
 pypdf
 python-docx
+

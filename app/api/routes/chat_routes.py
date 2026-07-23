@@ -1,7 +1,7 @@
 import os
 # from dotenv import getenv
-from fastapi import FastAPI
-from app.schemas.schemas import ChatRequest,ChatResponse, IntentResponse
+from fastapi import FastAPI, HTTPException
+from app.schemas.schemas import ChatRequest,ChatResponse, IntentResponse, RegisterRequest, LoginResponse,LoginRequest
 from app.ai.classifier.query_classifier import query_classifier
 from app.db.session.database_connection import get_db
 from app.db.models.models import *
@@ -14,13 +14,54 @@ from app.utils.helper import get_filter_type
 from app.ai.orchestrator.orchestration import orchestrator,orchestrator_stream
 from app.ai.gurdrails.final_guardrail_orchestration import run_guardrails
 from app.db.repositories.repo import save_conversation_history,get_conversation_history,build_memory_context
+from app.core.security.security_service import *
 from fastapi.responses import StreamingResponse
 from app.ai.memory.redis_memory import *
+from datetime import timedelta
 router = APIRouter()
 # app = FastAPI()
+@router.post("/register")
+async def register(user_reg_request:RegisterRequest,db:Session = Depends(get_db)):
+    if db.query(User).filter(User.email == user_reg_request.email).first():
+        raise HTTPException(
+            status_code = 404,
+            detail = "User already exist"
+        )
+    result = user_registration(user_reg_request,db)
+    return {
+        "message": "User registered successfully"
+    }
+
+@router.post("/login", response_model = LoginResponse)
+def login(login_request:LoginRequest, db:Session = Depends(get_db)):
+    user_mail = (
+        db.query(User)
+        .filter(User.email == login_request.email)
+        .first()
+    )
+
+    if not verify_pwd(login_request.password, user_mail.password):
+        raise HTTPException(
+            status_code=401,
+            detail="Incorrect password"
+        )
+
+    access_token_expires = timedelta(minutes=30)
+
+    token = create_access_token(
+        data={"sub": login_request.email},
+        expires_delta=access_token_expires
+    )
+
+    return {
+        "token": token,
+        "token_type": "Bearer"
+    }
+
+
 
 @router.post("/chat",response_model = ChatResponse)
-async def chat_response(message_request:ChatRequest,db:Session = Depends(get_db)):
+async def chat_response(message_request:ChatRequest,current_user:User = Depends(get_current_user),db:Session = Depends(get_db)):
     # vector_store_manager()
     # cached_response = get_cached_response(
     # message_request.message
